@@ -69,10 +69,22 @@ npm run preview
 
 ## 发布与访问权限
 
-`.openai/hosting.json` 记录已关联的 Sites 项目，后续更新复用该 `project_id`，不要再创建重复站点。
+国内可直连的正式地址（GitHub Pages，公开）：
 
-目前沿用第一阶段的 public 访问范围，公开网址见上级目录 `网站交付说明.txt`。对外正式投递前补齐真实资料、项目证据与 PDF，并检查目标网络和浏览器能否访问。
+- 网站：https://jdg-gogo.github.io/pixel-desk-portfolio/
+- 源码仓库：https://github.com/JDG-GOGO/pixel-desk-portfolio （`main` 存源码，`gh-pages` 存构建产物）
 
-也可以将 `dist/` 发布到其他静态托管平台。Netlify Drop 上传构建后的目录；Vercel 配置构建命令 `npm run build`、输出目录 `dist`；GitHub Pages 需配置构建产物发布。以部署时平台实际账号、免费额度和权限为准。
+原 Sites 地址 https://pixel-desk-portfolio-1202.glacialbarge8.chatgpt.site 仍然存在，但它部署在 Cloudflare 上，对国内 IP 直接返回 403（站点被按地区封锁），**不要再对外使用**。`.openai/hosting.json` 里的 `project_id` 仅作历史记录保留。
+
+更新线上版本的流程：
+
+```powershell
+npm run build
+# 把 dist/ 内容推送到 gh-pages 分支（仓库已配置 origin）
+```
+
+`vite.config.ts` 已设置 `base: './'`，构建产物使用相对路径，可放在 `https://<用户名>.github.io/<仓库名>/` 这类子路径下。
+
+对外正式投递前补齐真实资料、项目证据与 PDF，并检查目标网络和浏览器能否访问。
 
 根目录的教程 HTML 和提示词未复制到本工程，不在网站部署目录中。

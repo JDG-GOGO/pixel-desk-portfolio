@@ -6,3 +6,9 @@ dist/
 *.tar.gz
 qa-results/
 *.tsbuildinfo
+
+# Tencent Cloud EdgeOne
+.env
+.edgeone/*
+.tef_dist/*
+  
