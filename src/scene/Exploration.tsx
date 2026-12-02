@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { MutableRefObject, PointerEvent as ReactPointerEvent } from 'react';
-import { BookOpen, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Gamepad2, MousePointer2, RotateCcw } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Gamepad2, MousePointer2, RotateCcw } from 'lucide-react';
 import { profile } from '../content/profile';
 import { locations, WORLD } from '../config/world';
 import type { Direction, Position, SectionId } from '../config/world';
@@ -8,13 +8,12 @@ import { keyDirections, movePlayer, nearestLocation } from './physics';
 import PixelWorld, { PixelPerson } from '../components/PixelWorld';
 import ConsoleShell from './ConsoleShell';
 
-export default function Exploration({ paused, positionMemory, selected, reducedMotion, onOpen, onRead }: {
+export default function Exploration({ paused, positionMemory, selected, reducedMotion, onOpen }: {
   paused: boolean;
   positionMemory: MutableRefObject<Position>;
   selected: SectionId;
   reducedMotion: boolean;
   onOpen: (section: SectionId, trigger: HTMLElement | null) => void;
-  onRead: () => void;
 }) {
   const [position, setPosition] = useState<Position>(positionMemory.current);
   const [pressed, setPressed] = useState<ReadonlySet<Direction>>(new Set());
@@ -91,7 +90,7 @@ export default function Exploration({ paused, positionMemory, selected, reducedM
   const shellChanged = useCallback((status: 'ready' | 'fallback') => setShellStatus(status), []);
 
   return <section className="exploration section-shell" aria-labelledby="exploration-title">
-    <div className="explore-intro"><div><span className="eyebrow">A LITTLE WORLD OF MINE</span><h1 id="exploration-title">把好奇心，带进我的世界。</h1><p>{profile.name}<span> / </span>{profile.role}<span className="explore-draft">资料待完善</span></p></div><button className="button button-outline" onClick={onRead}><BookOpen size={17} />直接阅读全部资料</button></div>
+    <div className="explore-intro"><div><span className="eyebrow">A LITTLE WORLD OF MINE</span><h1 id="exploration-title">把好奇心，带进我的世界。</h1><p>{profile.name}<span> / </span>{profile.role}<span className="explore-draft">资料待完善</span></p></div></div>
     <div className="explore-layout"><div className="machine-column">
       <div className={`explore-machine shell-${reducedMotion ? 'fallback' : shellStatus}`}>
         <div className="machine-fallback" aria-hidden="true"><div className="fallback-bezel" /><div className="fallback-pad" /><i className="fallback-b" /><i className="fallback-a" /></div>

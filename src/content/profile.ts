@@ -19,7 +19,7 @@ export type Project = {
 // 个人资料统一维护入口。null 表示尚未提供，不生成虚假链接。
 // resumeUrl 指向已放入 public/ 的真实 PDF 后，简历下载入口才会启用。
 export const profile = {
-  name: '姓名待填写',
+  name: '丁彭飞',
   role: '求职方向待填写',
   location: '所在城市待填写',
   introduction: '个人介绍待填写。这里将介绍我的背景、关注方向与求职意向，帮助你了解我是谁，以及我希望参与怎样的工作。',
@@ -50,7 +50,7 @@ export const profile = {
     { type: '教育经历', date: '时间待填写', organization: '学校名称待填写', role: '专业与学历待填写', description: '待补充教育背景、学习方向及与求职相关的实践经历。' },
   ],
   contacts: [
-    { label: '邮箱', value: '待补充', href: null as string | null },
+    { label: '邮箱', value: 'dpengfei948@gmail.com', href: 'mailto:dpengfei948@gmail.com' as string | null },
     { label: 'GitHub', value: '待补充', href: null as string | null },
     { label: '微信', value: '待补充', href: null as string | null },
   ],
