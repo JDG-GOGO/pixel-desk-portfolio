@@ -1,11 +1,11 @@
-export function PixelPerson({ x = 0, y = 0, scale = 1 }: { x?: number; y?: number; scale?: number }) {
+export function PixelPerson({ x = 0, y = 0, scale = 1, frame = 0 }: { x?: number; y?: number; scale?: number; frame?: number }) {
   return <g transform={`translate(${x} ${y}) scale(${scale})`}>
     <path fill="#263c31" d="M4 0h12v3H1v9h3V6h12v6h3V3h-3z" />
     <path fill="#ecc59e" d="M4 5h12v11H4zM1 16h4v8H1zM15 16h4v8h-4z" />
     <path fill="#2c493b" d="M6 8h2v3H6zM12 8h2v3h-2z" />
     <path fill="#e4e8c6" d="M5 16h10v11H5z" />
     <path fill="#668b60" d="M5 17h3v9H5zM12 17h3v9h-3z" />
-    <path fill="#263c31" d="M5 26h4v6H3v-3h2zM11 26h4v3h2v3h-6z" />
+    <path fill="#263c31" d={frame % 2 ? 'M5 26h4v4H1v-3h4zM11 26h4v5h4v3h-8z' : 'M5 26h4v6H3v-3h2zM11 26h4v3h2v3h-6z'} />
   </g>;
 }
 
@@ -18,7 +18,7 @@ function Tree({ x, y, small = false }: { x: number; y: number; small?: boolean }
   </g>;
 }
 
-export default function PixelWorld() {
+export default function PixelWorld({ showPlayer = true }: { showPlayer?: boolean }) {
   return <svg className="pixel-world" viewBox="0 0 480 286" role="img" aria-label="原创静态像素地图：小屋、工具台、项目展示柜、时间档案与通信站，中央站着像素角色。" shapeRendering="crispEdges">
     <rect width="480" height="286" fill="#77945b" />
     <path d="M0 0h480v38H0z" fill="#66874f" />
@@ -41,8 +41,7 @@ export default function PixelWorld() {
     <g transform="translate(264 32)"><path d="M5 0h25v7h7v32H0V7h5z" fill="#d5c8a0" /><path d="M6 8h24v24H6z" fill="#445d43" /><path d="M17 12h3v10h8v3H17z" fill="#cbd6ac" /></g>
     <g transform="translate(391 78)"><path d="M5 0h39v27H5z" fill="#d5c8a0" /><path d="M5 1l19 14L44 1" fill="none" stroke="#7a845b" strokeWidth="3" /><path d="M21 27h7v24h-7z" fill="#6c6949" /></g>
     <g fill="#e6ddad"><path d="M167 114h4v4h-4zM179 105h4v4h-4zM282 183h4v4h-4zM304 194h4v4h-4z" /></g>
-    <PixelPerson x={229} y={123} scale={1.25} />
-    <path d="M227 167h28v4h-28z" fill="#9a9e73" />
+    {showPlayer && <><PixelPerson x={229} y={123} scale={1.25} /><path d="M227 167h28v4h-28z" fill="#9a9e73" /></>}
     <g fill="#d5d6a2"><path d="M17 101h29v5H17zM410 250h20v5h-20z" /></g>
   </svg>;
 }
