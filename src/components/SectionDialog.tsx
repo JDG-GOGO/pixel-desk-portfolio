@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react';
-import { X } from 'lucide-react';
 import type { SectionId } from '../config/world';
 import type { Project } from '../content/profile';
 import { locations } from '../config/world';
 import { restoreFocus } from '../scene/physics';
 import ProfileSections from './ProfileSections';
+import ConsoleDialogHeader from './ConsoleDialogHeader';
 
 export default function SectionDialog({ section, returnFocus, onClose, onProject }: { section: SectionId; returnFocus: HTMLElement | null; onClose: () => void; onProject: (project: Project, trigger: HTMLElement) => void }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -16,8 +16,8 @@ export default function SectionDialog({ section, returnFocus, onClose, onProject
     return () => { dialog.close();document.body.style.overflow = overflow;restoreFocus(returnFocus); };
   }, [returnFocus]);
   return <dialog className="section-dialog" ref={ref} aria-label={`${location.label}内容面板`} onCancel={event => { event.preventDefault();onClose(); }}>
-    <div className="dialog-header"><span>{location.subtitle}</span><div className="dialog-toolbar"><button className="icon-button" aria-label="关闭内容面板" autoFocus onClick={onClose}><X size={22} /></button></div></div>
+    <ConsoleDialogHeader title={location.label} subtitle={location.subtitle} kind={section} closeLabel="关闭内容面板" onClose={onClose} />
     <div className="section-dialog-scroll"><ProfileSections section={section} onProject={onProject} /></div>
-    <div className="section-dialog-footer"><span>Esc 关闭，返回上一个位置</span><button className="button button-dark" onClick={onClose}>关闭并返回</button></div>
+    <div className="section-dialog-footer"><span><kbd>Esc</kbd> 返回探索</span><button className="button button-dark" onClick={onClose}>关闭并返回</button></div>
   </dialog>;
 }

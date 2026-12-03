@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
-import { CalendarDays, FolderGit2, Globe, UserRound, X } from 'lucide-react';
+import { CalendarDays, FolderGit2, Globe, UserRound } from 'lucide-react';
 import type { Project } from '../content/profile';
 import ProjectArtwork from './ProjectArtwork';
+import ConsoleDialogHeader from './ConsoleDialogHeader';
 import { restoreFocus } from '../scene/physics';
 
 export default function ProjectDialog({ project, returnFocus, onClose }: { project: Project; returnFocus: HTMLElement | null; onClose: () => void }) {
@@ -19,7 +20,7 @@ export default function ProjectDialog({ project, returnFocus, onClose }: { proje
   }, [returnFocus]);
 
   return <dialog className="project-dialog" ref={ref} aria-labelledby="project-dialog-title" onCancel={event => { event.preventDefault(); onClose(); }} onClick={event => { if (event.target === event.currentTarget) { const bounds = event.currentTarget.getBoundingClientRect(); if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) onClose(); } }}>
-    <div className="dialog-header"><span>项目档案 <span className="pending-inline">资料待完善</span></span><div className="dialog-toolbar"><button className="icon-button" aria-label="关闭项目详情" autoFocus onClick={onClose}><X size={22} /></button></div></div>
+    <ConsoleDialogHeader title="项目档案" subtitle={project.category} kind="projects" badge="资料待完善" closeLabel="关闭项目详情" onClose={onClose} />
     <div className="dialog-scroll">
       <p className="eyebrow">{project.category} / PROJECT</p><h2 id="project-dialog-title">{project.title}</h2><p className="dialog-summary">{project.summary}</p>
       <div className="project-meta"><span><CalendarDays size={17} />{project.date}</span><span><UserRound size={17} />{project.role}</span></div>

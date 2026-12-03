@@ -32,7 +32,7 @@ export function nearestLocation(position: Position) {
   return Math.hypot(nearest.x - position.x, nearest.y - position.y) <= WORLD.interactionRadius ? nearest : null;
 }
 
-export const keyDirections: Record<string, Direction> = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', a: 'left', s: 'down', d: 'right' };
+export const keyDirections: Partial<Record<string, Direction>> = { KeyW: 'up', KeyA: 'left', KeyS: 'down', KeyD: 'right' };
 
 export function restoreFocus(target: HTMLElement | null) {
   const usable = target?.isConnected && !target.closest('[hidden]');
